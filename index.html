@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Сонечки 💖</title>
+<style>
+body{margin:0;font-family:sans-serif;background:linear-gradient(135deg,#ffd6e8,#ffeaf5);display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;transition:background 3s;}
+.card{width:90%;max-width:380px;background:rgba(255,255,255,0.95);padding:20px;border-radius:20px;text-align:center;position:relative;}
+h1{color:#ff4d88;margin-bottom:12px;font-size:18px;}
+button,input{width:100%;padding:10px;margin-top:8px;border-radius:14px;border:none;font-size:16px;}
+button{cursor:pointer;background:#ff66a3;color:white;font-weight:600;}
+button:active{transform:scale(0.97);}
+#buttonsWrap{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;height:120px;}
+#message{white-space:pre-line;color:#d63384;min-height:80px;font-size:14px;margin-top:10px;}
+#hugBtn{display:none;margin-top:10px;}
+.heart,.petal{position:absolute;pointer-events:none;font-size:18px;}
+.heart{color:#ff66a3;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0.8;}}
+</style>
+</head>
+<body>
+<div class="card" id="app">
+<h1>Введите пароль 💌</h1>
+<input type="password" id="passwordInput" placeholder="Пароль">
+<button onclick="checkPassword()">Войти 💖</button>
+</div>
+
+<script>
+let colors=["#ffd6e8","#ffeaf5","#f8c8dc","#fbcce7","#ffb3d2","#e8a0c9"],i=0;
+setInterval(()=>{i=(i+1)%colors.length;document.body.style.background=`linear-gradient(135deg, ${colors[i]}, ${colors[(i+1)%colors.length]})`;},3000);
+
+function checkPassword(){if(document.getElementById("passwordInput").value==="1509")showMain();else alert("Неверный пароль 🙈");}
+
+function showMain(){
+document.getElementById("app").innerHTML=`
+<h1>Сонечка 💖<br>Будешь моей валентинкой? 🌸</h1>
+<div id="buttonsWrap">
+<button id="yesBtn">Да, конечно 💕</button>
+<button id="noBtn">Нет 🙈</button>
+</div>
+<div id="message"></div>
+<button id="hugBtn">Обнять 🤗</button>
+`;
+
+const yesBtn=document.getElementById("yesBtn"), noBtn=document.getElementById("noBtn"), hugBtn=document.getElementById("hugBtn"), wrap=document.getElementById("buttonsWrap");
+let scale=1,noMoving=false,compliments=["Ты самая красивая 💖","Ты делаешь меня счастливым 😍","Ты — свет моего сердца ✨","Ты — моя радость 🌸","С тобой каждый день — праздник 🎉","Ты волшебная 🌟"];
+
+function moveNo(){
+if(noMoving) return;
+noMoving=true;
+let moves=5+Math.floor(Math.random()*5),count=0;
+function nextMove(){
+const nx=Math.random()*(wrap.clientWidth-noBtn.offsetWidth),ny=Math.random()*(wrap.clientHeight-noBtn.offsetHeight)+40;
+const ox=Math.random()*20-10,oy=Math.random()*20-10;
+noBtn.style.position="absolute"; noBtn.style.left=(nx+ox)+"px"; noBtn.style.top=(ny+oy)+"px";
+scale+=0.05; yesBtn.style.transform=`scale(${scale})`;
+count++; if(count<moves)setTimeout(nextMove,300+Math.random()*200); else noMoving=false;
+}
+nextMove();
+}
+noBtn.addEventListener("mouseenter",moveNo);noBtn.addEventListener("touchstart",moveNo);noBtn.addEventListener("click",moveNo);
+
+yesBtn.addEventListener("click",()=>typeWriter());
+hugBtn.addEventListener("click",()=>createHeartRing());
+
+const text=`Сонечка, ты — самое нежное и светлое,
+что есть в моей жизни.
+
+С тобой каждый день становится особенным,
+а каждая улыбка — дороже всего на свете.
+
+Спасибо, что ты есть.
+Я очень сильно люблю тебя ❤️`;
+
+function typeWriter(){let j=0,msg=document.getElementById("message"); msg.innerHTML="";function t(){if(j<text.length){msg.innerHTML+=text[j]; j++; setTimeout(t,35);}else hugBtn.style.display="block";}t();}
+
+document.body.addEventListener("click",e=>{
+const c=document.createElement("div"); c.className="heart"; c.innerText=compliments[Math.floor(Math.random()*compliments.length)]; c.style.left=e.clientX+"px"; c.style.top=e.clientY+"px";
+document.body.appendChild(c); setTimeout(()=>c.remove(),1500);
+});
+
+document.body.addEventListener("mousemove",e=>createHeartTrail(e.clientX,e.clientY));
+document.body.addEventListener("touchmove",e=>{const t=e.touches[0]; createHeartTrail(t.clientX,t.clientY);});
+
+function createHeartTrail(x,y){const h=document.createElement("div");h.className="heart";h.innerText="💖";h.style.left=x+"px";h.style.top=y+"px";h.style.fontSize=(15+Math.random()*15)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),600);}
+}
+
+// финальная сцена
+function showFinal(){
+document.getElementById("app").innerHTML=`<div style="font-size:70px">🫂💖🫂</div><div style="font-size:60px;margin-top:10px;">💍</div><div style="margin-top:10px;font-size:16px;color:#ff1493;">Ты — мой самый важный человек 💕</div>`;
+startPetals();createHeartsExplosion();createFireworks();
+}
+
+// лепестки
+function startPetals(){setInterval(()=>{const p=document.createElement("div");p.className="petal";p.innerText="🌸";p.style.left=Math.random()*100+"vw";p.style.animationDuration=(4+Math.random()*3)+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),7000);},300);}
+
+// взрыв сердечек
+function createHeart(){const h=document.createElement("div");h.className="heart";h.innerText="💗";h.style.left=Math.random()*100+"vw";h.style.fontSize=(20+Math.random()*25)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),5000);}
+function createHeartsExplosion(){for(let i=0;i<30;i++)setTimeout(createHeart,i*50);}
+
+// финальные сердечки
+function createFireworks(){for(let i=0;i<20;i++){setTimeout(()=>{const f=document.createElement("div");f.className="heart";f.innerText="💖";f.style.left=(20+Math.random()*60)+"vw";f.style.top=(20+Math.random()*40)+"vh";f.style.fontSize=(20+Math.random()*40)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1200);},i*100);}}
+
+function createHeartRing(){const btn=document.getElementById("hugBtn"), rect=btn.getBoundingClientRect(), cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,hearts=[],num=10,r=50;
+for(let i=0;i<num;i++){const angle=(i/num)*2*Math.PI,h=document.createElement("div");h.className="heart";h.innerText="💖";h.style.left=(cx+r*Math.cos(angle))+"px";h.style.top=(cy+r*Math.sin(angle))+"px";h.style.fontSize=(12+Math.random()*8)+"px";document.body.appendChild(h);hearts.push(h);}
+setTimeout(()=>{hearts.forEach(h=>{const dx=(Math.random()-0.5)*200,dy=(Math.random()-0.5)*200;h.style.left=parseFloat(h.style.left)+dx+"px";h.style.top=parseFloat(h.style.top)+dy+"px";h.style.opacity=0;setTimeout(()=>h.remove(),1000);});createFireworks();showFinal();},1200);}
+</script>
+</body>
+</html>
